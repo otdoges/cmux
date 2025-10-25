@@ -1,12 +1,10 @@
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { HeroUIProvider } from "@heroui/react";
-import { StackProvider, StackTheme } from "@stackframe/react";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Component, type ErrorInfo, type ReactNode, Suspense, useEffect } from "react";
+import { Component, type ErrorInfo, type ReactNode, useEffect } from "react";
 import { AntdProvider } from "./components/antd-provider";
 import { isElectron } from "./lib/electron";
-import { stackClientApp } from "./lib/stack";
 import { queryClient } from "./query-client";
 
 interface ProvidersProps {
@@ -22,21 +20,15 @@ export function Providers({ children }: ProvidersProps) {
 
   return (
     <ThemeProvider>
-      <StackTheme>
-        <Suspense fallback={<div>Loading stack...</div>}>
-          <StackProvider app={stackClientApp}>
-            <QueryClientProvider client={queryClient}>
-              <TooltipProvider delayDuration={700} skipDelayDuration={300}>
-                <HeroUIProvider>
-                  <RootErrorBoundary>
-                    <AntdProvider>{children}</AntdProvider>
-                  </RootErrorBoundary>
-                </HeroUIProvider>
-              </TooltipProvider>
-            </QueryClientProvider>
-          </StackProvider>
-        </Suspense>
-      </StackTheme>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider delayDuration={700} skipDelayDuration={300}>
+          <HeroUIProvider>
+            <RootErrorBoundary>
+              <AntdProvider>{children}</AntdProvider>
+            </RootErrorBoundary>
+          </HeroUIProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
     </ThemeProvider>
   );
 }

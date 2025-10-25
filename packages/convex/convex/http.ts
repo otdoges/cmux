@@ -12,9 +12,19 @@ import {
 } from "./codeReview_http";
 import { githubSetup } from "./github_setup";
 import { githubWebhook } from "./github_webhook";
-import { stackWebhook } from "./stack_webhook";
+import { betterAuth } from "./auth";
+import { env } from "../_shared/convex-env";
 
 const http = httpRouter();
+
+// Register Better Auth routes
+betterAuth.registerRoutes(http, {
+  pathPrefix: "/auth",
+  allowedOrigins: [
+    env.NEXT_PUBLIC_WWW_ORIGIN ?? "http://localhost:9779",
+    env.NEXT_PUBLIC_CLIENT_ORIGIN ?? "http://localhost:5173",
+  ],
+});
 
 http.route({
   path: "/github_webhook",

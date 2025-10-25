@@ -501,7 +501,7 @@ export default async function LandingPage() {
               Docker installed or use cmux cloud
             </div>
             <div className="w-full rounded-xl border border-white/10 bg-white/5 px-6 py-4 text-sm text-white sm:w-auto text-center">
-              macOS 13+, Linux (preview), Windows (waitlist)
+              macOS 13+, Linux, Windows (coming soon)
             </div>
           </div>
         </section>

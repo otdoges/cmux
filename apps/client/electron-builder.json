@@ -70,11 +70,28 @@
     }
   },
   "win": {
-    "icon": "build/icon.ico"
+    "icon": "build/icon.ico",
+    "target": [
+      "nsis",
+      "zip"
+    ]
   },
   "linux": {
     "icon": "build/icon.png",
-    "category": "Development"
+    "category": "Development",
+    "target": [
+      "AppImage",
+      "deb",
+      "rpm",
+      "tar.gz"
+    ],
+    "maintainer": "manaflow.ai",
+    "desktop": {
+      "Name": "cmux",
+      "Comment": "Universal AI coding agent manager",
+      "Categories": "Development;",
+      "StartupWMClass": "cmux"
+    }
   },
   "dmg": {
     "icon": "build/icon.icns",

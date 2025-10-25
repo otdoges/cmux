@@ -4,10 +4,14 @@ import { z } from "zod";
 export const env = createEnv({
   clientPrefix: "NEXT_PUBLIC_",
   server: {
-    // Stack server-side env
-    STACK_SECRET_SERVER_KEY: z.string().min(1),
-    STACK_SUPER_SECRET_ADMIN_KEY: z.string().min(1),
-    STACK_DATA_VAULT_SECRET: z.string().min(32), // For secure DataBook storage
+    // Better Auth configuration
+    BETTER_AUTH_SECRET: z.string().min(32),
+    BETTER_AUTH_BASE_URL: z.string().url().optional(),
+    // OAuth providers
+    GITHUB_CLIENT_ID: z.string().optional(),
+    GITHUB_CLIENT_SECRET: z.string().optional(),
+    GOOGLE_CLIENT_ID: z.string().optional(),
+    GOOGLE_CLIENT_SECRET: z.string().optional(),
     // GitHub App
     CMUX_GITHUB_APP_ID: z.string().min(1),
     CMUX_GITHUB_APP_PRIVATE_KEY: z.string().min(1),
@@ -20,8 +24,6 @@ export const env = createEnv({
     CMUX_TASK_RUN_JWT_SECRET: z.string().min(1),
   },
   client: {
-    NEXT_PUBLIC_STACK_PROJECT_ID: z.string().min(1),
-    NEXT_PUBLIC_STACK_PUBLISHABLE_CLIENT_KEY: z.string().min(1),
     NEXT_PUBLIC_CONVEX_URL: z.string().min(1),
   },
   runtimeEnv: process.env,
